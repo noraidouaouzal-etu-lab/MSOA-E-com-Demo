@@ -1,10 +1,13 @@
 apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: orders-nginx-config
 data:
-  default.conf: |+
+  default.conf: |
     upstream orders_backend {
-        server 10.42.0.20:8084 weight=1;
-        server 10.42.0.21:8084 weight=2;
-        server 10.42.0.22:8084 weight=3;
+        server 10.42.0.30:8084 weight=1;
+        server 10.42.0.31:8084 weight=2;
+        server 10.42.0.32:8084 weight=3;
     }
 
     server {
@@ -12,11 +15,6 @@ data:
 
         location / {
             proxy_pass http://orders_backend;
-
             add_header X-Upstream-Addr $upstream_addr always;
         }
     }
-
-kind: ConfigMap
-metadata:
-  name: orders-nginx-config
